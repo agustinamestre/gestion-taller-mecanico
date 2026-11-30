@@ -4,19 +4,25 @@
 
     @case ('detalle') {
       <div class="detail-container">
+        <div class="solo-impresion encabezado-impresion">
+          <strong>G.M.A.</strong> · Presupuesto
+          <div class="subtitulo">Cliente (DNI): {{ p.dni }}</div>
+        </div>
+
         <div class="detail-header">
-          <button pButton icon="pi pi-arrow-left" class="p-button-text" (click)="volver.emit()"></button>
+          <button pButton icon="pi pi-arrow-left" class="p-button-text no-print" (click)="volver.emit()"></button>
             <h2>
               @if (p.patenteVehiculo) {
                 {{ p.patenteVehiculo }}
               } @else {
                 Sin vehículo asociado
                 @if (esEditable) {
-                  <button pButton label="Asociar vehículo" icon="pi pi-link" class="p-button-text p-button-sm" (click)="abrirAsociarVehiculo()"></button>
+                  <button pButton label="Asociar vehículo" icon="pi pi-link" class="p-button-text p-button-sm no-print" (click)="abrirAsociarVehiculo()"></button>
                 }
               }
             </h2>
           <span class="etiqueta-estado" [class]="'estado-' + p.estado.toLowerCase()">{{ p.estado }}</span>
+          <p-button label="Imprimir" icon="pi pi-print" severity="secondary" [outlined]="true" size="small" styleClass="no-print" (onClick)="imprimir()" />
         </div>
 
         <div class="info-grid">
@@ -32,7 +38,7 @@
         <div class="items-header">
           <h3>Ítems</h3>
           @if (esEditable) {
-            <p-button label="Agregar ítem" icon="pi pi-plus" size="small" (onClick)="abrirNuevoItem()" />
+            <p-button label="Agregar ítem" icon="pi pi-plus" size="small" styleClass="no-print" (onClick)="abrirNuevoItem()" />
           }
         </div>
 
@@ -43,7 +49,8 @@
               <th>Tipo</th>
               <th>Cantidad</th>
               <th>Precio unitario</th>
-              @if (esEditable) { <th style="width: 6rem">Acciones</th> }
+              <th>Subtotal</th>
+              @if (esEditable) { <th class="no-print" style="width: 6rem">Acciones</th> }
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-item>
@@ -52,8 +59,9 @@
               <td><span class="etiqueta-tipo" [class]="'tipo-' + item.tipo.toLowerCase()">{{ formatearTipo(item.tipo) }}</span></td>
               <td>{{ item.cantidad }}</td>
               <td>{{ item.precioUnitario | currency:'ARS':'$' }}</td>
+              <td>{{ item.subtotal | currency:'ARS':'$' }}</td>
               @if (esEditable) {
-                <td>
+                <td class="no-print">
                   <div class="botones-fila">
                     <button pButton icon="pi pi-pencil" class="p-button-text p-button-sm" (click)="abrirEditarItem(item)"></button>
                     <button pButton icon="pi pi-trash" class="p-button-text p-button-sm color-eliminar" (click)="pedirEliminarItem(item)"></button>

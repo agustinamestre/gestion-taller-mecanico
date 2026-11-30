@@ -171,6 +171,10 @@ export class OrdenTrabajoDetailComponent {
     this.irADetalle();
   }
 
+  imprimir() {
+    window.print();
+  }
+
   formatearTipo(tipo: string): string {
     return tipo === 'MANO_DE_OBRA' ? 'Mano de obra' : 'Repuesto';
   }
