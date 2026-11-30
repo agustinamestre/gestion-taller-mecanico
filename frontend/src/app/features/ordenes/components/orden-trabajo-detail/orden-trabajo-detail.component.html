@@ -4,8 +4,13 @@
 
     @case ('detalle') {
       <div class="detail-container">
+        <div class="solo-impresion encabezado-impresion">
+          <strong>G.M.A.</strong> · Orden de trabajo
+          <div class="subtitulo">{{ o.nombreCliente }} {{ o.apellidoCliente }} · Vehículo {{ o.patenteVehiculo }}</div>
+        </div>
+
         <div class="detail-header">
-          <button pButton icon="pi pi-arrow-left" class="p-button-text" (click)="volver.emit()"></button>
+          <button pButton icon="pi pi-arrow-left" class="p-button-text no-print" (click)="volver.emit()"></button>
           <h2>{{ o.patenteVehiculo }}</h2>
           <span class="etiqueta-estado" [class]="'estado-' + o.estado.toLowerCase()">{{ formatearEstado(o.estado) }}</span>
           @if (o.facturada && estaCerrada) {
@@ -16,8 +21,9 @@
             <span class="etiqueta-seniada">Señado</span>
           }
           @if (esFacturable) {
-            <p-button [label]="labelBotonFacturar" icon="pi pi-receipt" size="small" (onClick)="abrirGenerarFactura()" />
+            <p-button [label]="labelBotonFacturar" icon="pi pi-receipt" size="small" styleClass="no-print" (onClick)="abrirGenerarFactura()" />
           }
+          <p-button label="Imprimir" icon="pi pi-print" severity="secondary" [outlined]="true" size="small" styleClass="no-print" (onClick)="imprimir()" />
         </div>
 
         <div class="info-grid">
@@ -40,7 +46,7 @@
             <div class="descripcion-header">
               <span class="label">Descripción del problema</span>
               @if (esModificable && !editandoDescripcion()) {
-                <button pButton icon="pi pi-pencil" class="p-button-text p-button-sm" (click)="iniciarEdicionDescripcion()"></button>
+                <button pButton icon="pi pi-pencil" class="p-button-text p-button-sm no-print" (click)="iniciarEdicionDescripcion()"></button>
               }
             </div>
 
@@ -58,7 +64,7 @@
         <div class="items-header">
           <h3>Ítems</h3>
           @if (esModificable) {
-            <p-button label="Agregar ítem" icon="pi pi-plus" size="small" (onClick)="abrirNuevoItem()" />
+            <p-button label="Agregar ítem" icon="pi pi-plus" size="small" styleClass="no-print" (onClick)="abrirNuevoItem()" />
           }
         </div>
 
@@ -69,7 +75,8 @@
               <th>Tipo</th>
               <th>Cantidad</th>
               <th>Precio unitario</th>
-              @if (esModificable) { <th style="width: 6rem">Acciones</th> }
+              <th>Subtotal</th>
+              @if (esModificable) { <th class="no-print" style="width: 6rem">Acciones</th> }
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-item>
@@ -78,8 +85,9 @@
               <td><span class="etiqueta-tipo" [class]="'tipo-' + item.tipo.toLowerCase()">{{ formatearTipo(item.tipo) }}</span></td>
               <td>{{ item.cantidad }}</td>
               <td>{{ item.precioUnitario | currency:'ARS':'$' }}</td>
+              <td>{{ item.subtotal | currency:'ARS':'$' }}</td>
               @if (esModificable) {
-                <td>
+                <td class="no-print">
                   @if (item.origen === 'orden') {
                     <div class="botones-fila">
                       <button pButton icon="pi pi-pencil" class="p-button-text p-button-sm" (click)="abrirEditarItem(item.itemOriginal)"></button>
@@ -91,11 +99,11 @@
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
-            <tr><td [attr.colspan]="esModificable ? 5 : 4" class="empty-msg">Todavía no se agregaron ítems</td></tr>
+            <tr><td [attr.colspan]="esModificable ? 6 : 5" class="empty-msg">Todavía no se agregaron ítems</td></tr>
           </ng-template>
         </p-table>
 
-        <section class="seccion-facturas">
+        <section class="seccion-facturas no-print">
         <div class="items-header">
           <h3>Detalle de liquidaciones</h3>
         </div>

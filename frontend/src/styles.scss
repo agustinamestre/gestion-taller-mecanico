@@ -78,3 +78,56 @@ html, body {
     padding: 0.5rem 0;
   }
 }
+
+.solo-impresion {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .topbar,
+  .sidebar {
+    display: none !important;
+  }
+
+  .app-layout,
+  .app-layout .cuerpo,
+  .app-layout .content-area {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .solo-impresion {
+    display: block;
+  }
+
+  .encabezado-impresion {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 1.1rem;
+
+    .subtitulo { color: var(--text-muted); font-size: 0.85rem; }
+  }
+
+  .detail-container {
+    max-width: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}

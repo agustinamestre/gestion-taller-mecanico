@@ -37,6 +37,10 @@ export class PresupuestoDetailComponent {
     return this.presupuesto?.estado === 'PENDIENTE';
   }
 
+  imprimir() {
+    window.print();
+  }
+
   private refrescar() {
     const id = this.presupuesto?.id;
     if (id) this.presupuestoService.obtener(id).subscribe();
